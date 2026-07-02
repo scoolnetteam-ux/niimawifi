@@ -24,7 +24,7 @@ import {
   View,
 } from 'react-native';
 
-const API_URL = 'http://194.163.145.199:3000';
+const API_URL = 'https://parking-geometry-diocese.ngrok-free.dev';
 
 type ConnectionStatus = 'idle' | 'connected' | 'error';
 
