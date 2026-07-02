@@ -24,7 +24,7 @@ import {
   View,
 } from 'react-native';
 
-const API_URL = 'https://parking-geometry-diocese.ngrok-free.dev';
+const API_URL = 'https://niimata.duckdns.org';
 
 type ConnectionStatus = 'idle' | 'connected' | 'error';
 
