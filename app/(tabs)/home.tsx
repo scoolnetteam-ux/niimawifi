@@ -63,32 +63,32 @@ export default function FeedScreen() {
     return () => subscription.remove();
   }, [isSettingsVisible]);
 
-  const openVPNConfig = async (ovpnConfig: string) => {
-    try {
-      const fileUri = FileSystem.documentDirectory + 'niimata.ovpn';
-      await FileSystem.writeAsStringAsync(fileUri, ovpnConfig, {
-        encoding: FileSystem.EncodingType.UTF8,
-      });
-      const contentUri = await FileSystem.getContentUriAsync(fileUri);
-      await IntentLauncher.startActivityAsync('android.intent.action.VIEW', {
-        data: contentUri,
-        type: 'application/x-openvpn-profile',
-        flags: 1,
-      });
-    } catch (e) {
-      Alert.alert(
-        'OpenVPN Connect requis',
-        "Pour accéder à Internet, tu dois installer OpenVPN Connect. Veux-tu l'installer maintenant ?",
-        [
-          { text: 'Annuler', style: 'cancel' },
-          {
-            text: 'Installer',
-            onPress: () => Linking.openURL('market://details?id=net.openvpn.openvpn'),
-          },
-        ]
-      );
-    }
-  };
+ const openVPNConfig = async (ovpnConfig: string) => {
+  try {
+    const fileUri = FileSystem.documentDirectory + 'niimata.ovpn';
+    await FileSystem.writeAsStringAsync(fileUri, ovpnConfig, {
+      encoding: FileSystem.EncodingType.UTF8,
+    });
+    const contentUri = await FileSystem.getContentUriAsync(fileUri);
+    await IntentLauncher.startActivityAsync('android.intent.action.VIEW', {
+      data: contentUri,
+      type: 'application/x-openvpn-profile',
+      flags: 1,
+    });
+  } catch (e) {
+    Alert.alert(
+      'OpenVPN Connect requis',
+      "OpenVPN Connect n'est pas installé. Installe-le depuis le Play Store, puis reviens ici et entre ton ticket à nouveau pour te connecter.",
+      [
+        { text: 'Plus tard', style: 'cancel' },
+        {
+          text: 'Installer OpenVPN',
+          onPress: () => Linking.openURL('market://details?id=net.openvpn.openvpn'),
+        },
+      ]
+    );
+  }
+};
 
   const handleConnect = async () => {
     if (!isValid) return;
